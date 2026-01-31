@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from account.models import CustomUser as User
 
+
 class UserRegistationSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -31,4 +32,5 @@ class UserLoginSerializer(serializers.ModelSerializer):
         model = User
         fields = ['email', 'password']
         extra_kwargs = {'password': {'write_only': True}}
+    
 
